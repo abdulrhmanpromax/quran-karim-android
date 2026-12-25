@@ -1,21 +1,80 @@
-# المصحف المتصل (Quran Continuous Android App)
+<div align="center">
 
-مشروع أندرويد أصلي (**Kotlin + Jetpack Compose + Material 3 + Room + DataStore + Media3**) يطابق تماماً تصميم وميزات المصحف المتصل بالتمرير العمودي.
+<img src="https://abdulrhmanpromax.github.io/icons/quran-karim.png" width="88" alt="Quran Karim Icon" />
 
-## المميزات المُنفَّذة في المشروع
-- **قراءة متصلة سلسة (Chunked Continuous Scroll):** تقسيم السور برمجياً إلى مقاطع متتالية داخل `LazyColumn` لعرض متصل بدون تقطيع صفحات مع أداء 60fps حتى للسور الطويلة.
-- **وضع ليلي OLED أسود كامل (`#000000`) + وضع نهاري** مع إمكانية التبديل السريع من أيقونة الشمس.
-- **شريط علوي ذكي (قابل للإخفاء عند التمرير):** التاريخ الهجري القابل للتعديل (±2 يوم)، الساعة (رقمية/تناظرية)، التاريخ الميلادي، أزرار (`رجوع`, `سور`, `إعدادات`, `مزيد`)، وبطاقات بيانات السورة.
-- **التمرير التلقائي (Auto-Scroll):** زر عائم أسفل الشاشة يفتح شريط التشغيل واختيار السرعة من **1 إلى 10**.
-- **التفاعل مع الآية:** نقرة أو نقرتان لتلوين الآية وفتح نافذة سفلية تضم `حفظ للختم`، `حفظ متعدد`، `نسخ`، `استماع` (عبر Media3 ExoPlayer)، و6 تبويبات: **الجلالين، الميسر، البيان، المختصر، معاني الكلمات، وإعراب الآية**.
-- **فهرس السور (`سور`):** تبويبا `جميع السور` و`سور مختارة` + فلتر أبجدي + بيان مكية/مدنية.
-- **إدارة الحفظ (`رجوع`):** حفظ آية للختم مع التاريخ والوقت + قائمة الحفظ المتعدد.
-- **شاشة الإعدادات الكاملة:** أحجام الخطوط، الألوان، تعديل الهجري، نمط الخط، طريقة التمرير، شكل الساعة، نقرة/نقرتان، إخفاء الشريط، اختيار القارئ، واستعادة الافتراضي (كلها محفوظة عبر DataStore).
+# Quran Karim — القرآن الكريم
 
-## خطوات التوسيع للإصدار الكامل (114 سورة + خط المصحف)
-1. **خط الرسم العثماني:** ضع ملف `uthmanic_hafs.ttf` (خط مجمع الملك فهد) داخل `app/src/main/res/font/uthmanic_hafs.ttf` ثم اربطه في `Text(..., fontFamily = FontFamily(Font(R.font.uthmanic_hafs)))`.
-2. **بيانات القرآن والتفاسير الكاملة:** استبدل `app/src/main/assets/quran_sample.json` (يحتوي حالياً على عينات جاهزة للتشغيل الفوري: الفاتحة، مريم 1-11، الإخلاص، الفلق، الناس) بملف JSON كامل بنفس البنية لـ 114 سورة مع التفاسير الستة.
+**Continuous, offline-first Android Quran reader with authentic King Fahd Complex Uthmani Hafs script**
 
-## البناء والتشغيل
-- **عبر GitHub Actions (موصى به لتوفير مساحة الجهاز):** ارفع المجلد لمستودع GitHub وسيعمل ملف `.github/workflows/build-apk.yml` تلقائياً لتوليد ملف APK قابل للتنزيل.
-- **عبر Android Studio:** افتح المجلد وانتظر مزامنة Gradle ثم اضغط Run.
+[![License: MIT](https://img.shields.io/badge/LICENSE-MIT-D4A017?style=for-the-badge&logo=opensourceinitiative&logoColor=0C1B3D)](LICENSE)
+![Kotlin](https://img.shields.io/badge/KOTLIN-JETPACK_COMPOSE-0C1B3D?style=for-the-badge&logo=kotlin&logoColor=D4A017)
+![Android](https://img.shields.io/badge/APK-3.7_MB_OFFLINE-111318?style=for-the-badge&logo=android&logoColor=D4A017)
+
+[App Page](https://abdulrhmanpromax.github.io/#quran-karim) · [Download APK v3.5](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/quran-karim-v3.5/quran-karim-v3.5.apk) · [Report an Issue](https://github.com/abdulrhmanpromax/quran-karim-android/issues) · [العربية](#العربية)
+
+<br/>
+
+<img src="https://abdulrhmanpromax.github.io/images/quran-karim.jpg" alt="Quran Karim Showcase" width="100%" />
+
+</div>
+
+---
+
+## Key Features
+
+- **Chunked Continuous Scroll (60fps):** Smooth vertical continuous reading using chunked `LazyColumn` rendering without page interruptions — even on long Surahs.
+- **Pure OLED Dark (`#000000`) & Day Modes:** Instant theme toggle for comfortable reading day and night.
+- **Smart Auto-Hide Top Bar:** Adjustable Hijri date (±2 days), digital/analog clock, Gregorian date, quick navigation (`Back`, `Surahs`, `Settings`, `More`), and Surah info cards.
+- **Auto-Scroll Engine:** Floating controller with adjustable reading speed from **1 to 10**.
+- **Rich Ayah Interaction Sheet:** Single or double tap any verse to highlight, bookmark for Khatmah, multi-bookmark, copy, listen via **Media3 ExoPlayer**, and inspect **6 Tafsir & linguistic tabs**: Al-Jalalayn, Al-Muyassar, Al-Bayan, Al-Mukhtasar, Word Meanings, and I'rab.
+- **Surah Index & Bookmarks:** All Surahs + Selected Surahs tabs, alphabetical filtering, Makki/Madani badges, and timestamped Khatmah saving.
+- **Full Customization (DataStore):** Font sizes, colors, script style, scroll mode, clock style, tap behavior, reciter selection, and one-tap reset.
+
+## Tech Stack
+
+- **Language & UI:** Kotlin · Jetpack Compose · Material 3
+- **Storage & Media:** Room Database · Jetpack DataStore · AndroidX Media3 (ExoPlayer)
+
+## Download & Build
+
+- **Direct APK (v3.5 · 3.7 MB):** [Download quran-karim-v3.5.apk](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/quran-karim-v3.5/quran-karim-v3.5.apk)
+
+```bash
+git clone https://github.com/abdulrhmanpromax/quran-karim-android.git
+cd quran-karim-android
+./gradlew assembleDebug
+```
+
+> **Extending custom assets:** Place `uthmanic_hafs.ttf` under `app/src/main/res/font/` and expand `app/src/main/assets/quran_sample.json` with full 114-Surah data & Tafsir entries following the existing schema.
+
+## License
+
+Licensed under the **MIT License** — see [LICENSE](LICENSE) and [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
+<div dir="rtl" id="العربية">
+
+## العربية — المصحف المتصل
+
+تطبيق أندرويد أصلي مفتوح المصدر لقراءة القرآن الكريم بشكل متواصل بدون إنترنت وبدون إعلانات، مبني بـ **Kotlin وJetpack Compose وMaterial 3 وRoom وDataStore وMedia3**.
+
+### المميزات الرئيسية
+- **قراءة متصلة سلسة (60fps):** تقسيم السور إلى مقاطع متتالية داخل `LazyColumn` بدون تقطيع صفحات.
+- **وضع ليلي OLED أسود كامل (`#000000`) + وضع نهاري** بتبديل فوري.
+- **شريط علوي ذكي قابل للإخفاء:** التاريخ الهجري القابل للتعديل (±2 يوم)، الساعة (رقمية/تناظرية)، التاريخ الميلادي، وبطاقات السورة.
+- **التمرير التلقائي (Auto-Scroll):** سرعة قابلة للتعديل من **1 إلى 10**.
+- **التفاعل مع الآية:** حفظ للختم، حفظ متعدد، نسخ، استماع عبر Media3، و**6 تبويبات:** الجلالين، الميسر، البيان، المختصر، معاني الكلمات، وإعراب الآية.
+- **التحميل المباشر (3.7 MB):** [تحميل APK v3.5](https://github.com/abdulrhmanpromax/abdulrhmanpromax.github.io/releases/download/quran-karim-v3.5/quran-karim-v3.5.apk).
+
+</div>
+
+---
+
+<div align="center">
+
+<a href="https://github.com/abdulrhmanpromax"><img src="https://abdulrhmanpromax.github.io/brand/wordmark.png" height="28" alt="Abdulrahman Al-Dharhani" /></a>
+
+<sub>Part of the <a href="https://abdulrhmanpromax.github.io">Abdulrahman Al-Dharhani</a> Open-Source Suite</sub>
+
+</div>
